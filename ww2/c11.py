@@ -133,7 +133,7 @@ s.cam=[(t0,840,640,1.35),(in_-.3,900,620,1.3),(o[0]+.1,1300,600,1.3),(f[0],1240,
 s=ch.stage(yalta); t0=s.t0; s.say(313,gap=.2); a=s.on(313); T=s.t+.5; s.put('DE',[(t0,960)],.60,y=800,z=0)
 def clk(P,x,y,k,h_,m_):
     pr(P,clock11,x,y,k,mid=1)
-    for an,l,w in ((h_/12*6.283+m_/60*.5236,110,17),(m_/60*6.283,165,10)): cv2.line(P.I,tuple(int(q) for q in P.xy(x,y)),tuple(int(q) for q in P.xy(x+math.sin(an)*l*k,y-math.cos(an)*l*k)),(44,34,42),int(w*k*P.c[2]),cv2.LINE_AA)
+    for an,l,w in ((h_/12*6.283+m_/60*.5236,110,17),(m_/60*6.283,165,10)): cv2.line(P.I,tuple(int(q) for q in P.xy(x,y)),tuple(int(q) for q in P.xy(x+math.sin(an)*l*k,y-math.cos(an)*l*k)),(44,34,42),max(1,int(w*k*P.c[2])),cv2.LINE_AA)
     cv2.circle(P.I,tuple(int(q) for q in P.xy(x,y)),int(12*k*P.c[2]),(44,34,42),-1,cv2.LINE_AA)
 def zones(P,t):
     b=a+4.6; c_=a+7.4; u1,u2=ez((t-b+.6)/.35),ez((t-c_+.6)/.35)
