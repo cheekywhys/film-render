@@ -1,0 +1,40 @@
+name: film
+run-name: 'film long_ww2_1 ${{ inputs.width }}x${{ inputs.fps }} ${{ inputs.tag }}'
+# Съёмка фильма long_ww2_1: 20 машин сразу, видео без звука. Звук вшивается на ноутбуке.
+on:
+  workflow_dispatch:
+    inputs:
+      width: { description: 'ширина кадра', required: true, default: '1920' }
+      fps: { description: 'кадров в секунду (60 или 30)', required: true, default: '60' }
+      parts: { description: 'номера частей из 20, список JSON', required: true, default: '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]' }
+      tag: { description: 'метка запуска', required: false, default: '' }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(inputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: tools
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg libcairo2 fontconfig > /dev/null
+          pip install -q numpy opencv-python-headless cairocffi
+          mkdir -p ~/.fonts && cp ww2/ComicRelief-Bold.ttf ~/.fonts/ && fc-cache -f
+          fc-match 'Comic Relief:bold' | grep -q ComicRelief
+      - name: film
+        run: |
+          start=$(date +%s)
+          python ww2/run.py ${{ matrix.k }} 20 ${{ inputs.width }} ${{ inputs.fps }} "$PWD/out"
+          echo "часть ${{ matrix.k }}: $(( $(date +%s) - start )) с"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.k }}
+          path: out/s*.mp4
+          retention-days: 2
+          compression-level: 0
