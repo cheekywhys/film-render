@@ -75,7 +75,7 @@ def pound(P,t):                                                          # ст�
     elif gm<=t<s.off(39)+.5: x,y=1120+16*math.sin(t*13),330+10*math.sin(t*17); P(spr('fp',S.fmtpaper,840,410,1100,670),130,130,x+34,y-50,.62,.62,.12+.10*math.sin(t*13)); P(M,80,80,x,y,1.2,1.2); P(M,80,80,795,505,-1.2,1.2)
     elif s.on(43)-.2<t<k+.5: [P(M,80,80,960+sg*150,508,1.15*sg,1.15) for sg in (-1,1)]
 def nb_(P,t): x=xof(s,'DE',t); P(spr('nb',S.notebook,860,470,1060,610),100,70,x+90,770+3*math.sin(t*16)*(t>k),.7,.7,-.1); P(mitt_spr(int(t*12)%3),80,80,x+112+10*math.sin(t*10),764+4*math.sin(t*19),.85,.85) if t<gu-.4 else None
-def letter(P,t):
+def letter(P,t,s=s):                                                     # s закреплена: иначе к съёмке берётся следующая сцена
     M=mitt_spr(int(t*12)%3); F=spr('fp',S.fmtpaper,840,410,1100,670); w0=s.on(40)-.1
     if t<w0: return
     if t<s.on(41)-.1: P(F,130,130,1190,800,.62,.62,-.08); P(M,80,80,1180+38*math.sin(t*9),800+26*math.sin(t*3.1),1.15,1.15); return

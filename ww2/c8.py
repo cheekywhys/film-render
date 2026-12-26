@@ -72,8 +72,8 @@ def desk(P,t):
     v=(t-g0)/.8                                                         # подарок спускается на парашюте
     if v>0: u=min(1,v); y=766-820*(1-u)**1; X=1110+70*math.sin(t*2.4)*(1-u); (pr(P,para,X,y-170,.9,.1*math.sin(t*2.4)*(1-u)) if u<1 else pr(P,para,1240,800+20,.9,1.2,0,.35*max(.3,1-(v-1)*2)) if v<1.8 else None); (pr(P,giftbox,X,y,.86*(1+.12*max(0,math.sin((v-1)*9))*math.exp(-max(0,v-1)*3)*(v>1))) if t<g1 else pr(P,boxop,X,y,.86))
     u=ez((t-g1)/.45)
-    if u>0 and t<e+1.: yy_=640-250*u+10*math.sin(t*3); pr(P,baton,1110,yy_,.95,.35*math.sin(t*2.2),mid=1); [cv2.line(P.I,tuple(int(q) for q in P.xy(1110+math.cos(q_)*150,yy_+math.sin(q_)*110)),tuple(int(q) for q in P.xy(1110+math.cos(q_)*(190+20*math.sin(t*8)),yy_+math.sin(q_)*150)),(120,220,255),int(7*P.c[2]),cv2.LINE_AA) for q_ in np.linspace(0,6.283,13)[:-1]+t*.4]
-    elif t>=e+1.: pr(P,baton,1110+0,400+min(1,(t-e-1)/.4)**2*560,.95,(t-e-1)*5,mid=1) if t<e+1.4 else pr(P,baton,1180,980,.95,.1,mid=1)
+    if u>0 and t<e+1.: yy_=700-190*u-22*math.sin(min(1,u)*math.pi)+3*math.sin(t*3); K_=P.I[int(P.xy(0,626)[1]):].copy(); pr(P,baton,1022,yy_,.95,-.82+.07*math.sin(t*2.2),mid=1); P.I[int(P.xy(0,626)[1]):]=K_; [cv2.line(P.I,tuple(int(q) for q in P.xy(1030+math.cos(q_)*150,yy_+math.sin(q_)*110)),tuple(int(q) for q in P.xy(1030+math.cos(q_)*(190+20*math.sin(t*8)),yy_+math.sin(q_)*150)),(120,220,255),int(7*P.c[2]),cv2.LINE_AA) for q_ in np.linspace(0,6.283,13)[:-1]+t*.4]
+    elif t>=e+1.: pr(P,baton,1022,510+min(1,(t-e-1)/.4)**2*450,.95,-.82+(t-e-1)*5,mid=1) if t<e+1.4 else pr(P,baton,1180,980,.95,.1,mid=1)
     u=ez((t-e+.1)/.5)
     if u>0: pr(P,whiteflag,1000,1230-330*u,1.25,.10*math.sin(t*3.4)*u); P(mh(t),80,80,866,1190-330*u,1.5,1.5)
 def para(I): c=Tx(); shape(I,c,smooth([(800,520),(830,400),(960,340),(1090,400),(1120,520),(1040,500),(960,520),(880,500),(800,520)],6).tolist(),(240,236,226),12,3); [ink(c,[(x,512),(960,700)],5,x,.02,.02,1,col=LK) for x in (806,880,1040,1114)]; c.flush(I)
